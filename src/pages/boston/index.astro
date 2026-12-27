@@ -271,13 +271,6 @@ const roundel = wobblyOutline({
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
   </Fragment>
 
-  <a
-    href="#content"
-    class="btn btn-primary fixed top-4 left-4 z-2000 font-semibold not-focus:sr-only"
-  >
-    Skip to content
-  </a>
-
   <svg class="absolute size-0" aria-hidden="true">
     <defs>
       <path id="address-rule" d={addressRule} />
@@ -611,6 +604,7 @@ const roundel = wobblyOutline({
               class="link mt-[0.7em] inline-block text-card-body font-semibold text-white hover:text-pastel-blue-300 focus-visible:text-pastel-blue-300"
             >
               Get directions →
+              <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </Card>
 
@@ -715,7 +709,7 @@ const roundel = wobblyOutline({
                   class:list={[
                     "block rounded-[clamp(0.75rem,1.2cqw,1.5rem)]",
                     href &&
-                      "transition-[rotate,scale] duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.02] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-pastel-blue-300",
+                      "transition-[rotate,scale] duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.02] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-chocolate-700",
                   ]}
                 >
                   <span class="relative isolate grid aspect-[5/2] min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center px-[1.4em] py-[1em]">
@@ -775,7 +769,7 @@ const roundel = wobblyOutline({
           <li data-reveal>
             <a
               href={href}
-              class="block h-full rounded-[clamp(1rem,1.7cqw,2rem)] transition-transform duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.01] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-pastel-blue-500"
+              class="block h-full rounded-[clamp(1rem,1.7cqw,2rem)] transition-transform duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.01] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-chocolate-700"
             >
               <Card class="flex h-full flex-col items-center gap-[0.9em] text-center text-card-body">
                 <h3 class="font-display text-card-heading leading-tight">
