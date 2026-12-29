@@ -128,6 +128,19 @@
   :root {
     --color-chocolate-300: var(--color-chocolate-500);
   }
+
+  /* The dark focus ring is lost on those darker cards, so a white one sits just inside it:
+     whatever is behind them, one of the two shows */
+  :is(a, button):focus-visible {
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+  }
+
+  /* Hand-drawn outlines spill past their box, so around them the white has to reach further */
+  a:has([data-outline]):focus-visible {
+    outline-offset: 8px;
+    box-shadow: 0 0 0 8px white;
+  }
 }
 
 /*
