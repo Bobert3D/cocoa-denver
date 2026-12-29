@@ -80,7 +80,8 @@ The painted art (`src/assets/site-bg.png`, 2560 × 8085) is drawn by
 
 ## Typography
 
-Fonts load from Google Fonts in [src/layouts/Layout.astro](src/layouts/Layout.astro).
+The fonts are hosted on the site: files in `src/assets/fonts`, `@font-face` rules in
+[global.css](src/styles/global.css), preloaded in [Layout.astro](src/layouts/Layout.astro).
 
 - **Cherry Bomb One** (`font-display`): headings, card titles, the nav. Never for body text.
 - **Fredoka** (`font-sans`, the default): everything else.
