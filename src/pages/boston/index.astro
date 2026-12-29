@@ -20,6 +20,7 @@ import EventMap from "../../components/EventMap.astro";
 import SignupButton from "../../components/SignupButton.astro";
 import { cubic, polyline, wobblyLine, wobblyOutline } from "../../lib/wobble";
 import logo from "./logo.png";
+import paperLogo from "./paper.svg";
 import pcbwayLogo from "./pcbway.svg";
 import codecraftersLogo from "./codecrafters.svg";
 import wixLogo from "./wix.png";
@@ -101,10 +102,8 @@ const event = {
   // and `blurb` is one line of text under it. `logoSize` shrinks a heavy logo that would outweigh
   // the others at full size.
   sponsors: [
-    // TODO: hidden until Paper sends a logo and/or `blurb`, expected before Jan 1. Set them (and
-    // `href`, if they want a link) and uncomment.
     // TODO: all attendees get free Paper Pro access. Say how to redeem it once Paper tells us.
-    // { name: "Paper" },
+    { name: "Paper", href: "https://paper.design", logo: paperLogo },
     {
       name: "CodeCrafters",
       href: "https://codecrafters.io",
