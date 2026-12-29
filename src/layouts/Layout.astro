@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 
 interface Props {
@@ -15,25 +16,19 @@ const { title = "Hack Club Cocoa", description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {/* Warm up the map's tile host so it connects early (tiles are plain <img>, so no crossorigin) */}
-    <link rel="preconnect" href="https://tile.openstreetmap.org" />
-    {/* A page that hosts its own copies of the fonts puts them in this slot instead */}
+    <link rel="preconnect" href="https://openstreetmap.org" />
     <slot name="fonts">
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link rel="preconnect" href="https://googleapis.com" />
+      <link rel="preconnect" href="https://gstatic.com" crossorigin />
       <link
-        href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@300..700&display=swap"
+        href="https://googleapis.com"
         rel="stylesheet"
       />
     </slot>
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {/*
-      Privacy-friendly analytics by Plausible: no cookies, no personal data, so there's no
-      consent banner to show. `is:inline` keeps both tags exactly as Plausible gives them,
-      out of Astro's bundle.
-    */}
-    <script is:inline async src="https://plausible.io/js/pa-mRKYjhQoBOQvjiBELVB0N.js"></script>
+    <ClientRouter />
+    <script is:inline async src="https://plausible.io"></script>
     <script is:inline>
       window.plausible =
         window.plausible ||
@@ -47,47 +42,69 @@ const { title = "Hack Club Cocoa", description } = Astro.props;
         };
       plausible.init();
     </script>
-    {/*
-      Turns on the scroll-in motion before the first paint, so nothing flashes before hiding.
-      If the script below never runs, it's turned off again so nothing stays hidden.
-    */}
     <script is:inline>
-      if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-        const root = document.documentElement;
-        root.classList.add("reveal");
-        setTimeout(() => root.dataset.revealReady || root.classList.remove("reveal"), 3000);
-      }
+      const enableReveal = () => {
+        if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+          const root = document.documentElement;
+          root.classList.add("reveal");
+          setTimeout(() => root.dataset.revealReady || root.classList.remove("reveal"), 3000);
+        }
+      };
+      enableReveal();
+      document.addEventListener("astro:after-swap", enableReveal);
     </script>
   </head>
   <body class="bg-white font-sans text-chocolate-500">
-    {/* The first tab stop on every page. Each page marks where its content starts with
-        id="content" and tabindex="-1" */}
     <a href="#content" class="btn btn-primary fixed top-4 left-4 z-2000 font-semibold not-focus:sr-only">
       Skip to content
     </a>
     <slot />
+
+    <div transition:persist="cocoa-music-player" hidden>
+      <audio id="bg-music" src="/bg-music.mp3" loop autoplay></audio>
+    </div>
+
+    <script is:inline>
+      const startMusic = () => {
+        const audio = document.getElementById("bg-music");
+        if (!audio) return;
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        }
+        if (!audio.paused) {
+          ["click", "touchstart", "keydown"].forEach((evt) =>
+            document.removeEventListener(evt, startMusic)
+          );
+        }
+      };
+
+      startMusic();
+      ["click", "touchstart", "keydown"].forEach((evt) =>
+        document.addEventListener(evt, startMusic, { passive: true })
+      );
+    </script>
   </body>
 </html>
 
 <script>
-  // Marks each [data-reveal] element as shown once it scrolls into view (styles in global.css)
-  const root = document.documentElement;
-  if (root.classList.contains("reveal")) {
-    root.dataset.revealReady = "true";
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // Things arriving together come in one after another
-        let order = 0;
-        for (const { target, isIntersecting } of entries) {
-          if (!isIntersecting) continue;
-          const element = target as HTMLElement;
-          element.style.setProperty("--reveal-delay", `${order++ * 70}ms`);
-          element.dataset.shown = "";
-          observer.unobserve(element);
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
-  }
+  document.addEventListener("astro:page-load", () => {
+    const root = document.documentElement;
+    if (root.classList.contains("reveal")) {
+      root.dataset.revealReady = "true";
+      const observer = new IntersectionObserver(
+        (entries) => {
+          let order = 0;
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            const element = target as HTMLElement;
+            element.style.setProperty("--reveal-delay", `${order++ * 70}ms`);
+            element.dataset.shown = "";
+            observer.unobserve(element);
+          }
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+      );
+      document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    }
+  });
 </script>
