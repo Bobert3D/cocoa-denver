@@ -225,11 +225,15 @@ way, rather than repeating the same classes on every use.
   (`set:html`) so they can hold links.
 - **Popups** are a daisyUI `modal` on a native `<dialog>`, with a `Card` inside a transparent
   `modal-box` and a `modal-backdrop` form so clicking outside closes it. They sit outside any
-  section, so use `text-popup-title` / `text-popup-body` rather than the card tokens. (None are
-  on the homepage now — the map's "Coming soon" popup was removed when the event map launched.)
+  section, so use `text-popup-title` / `text-popup-body` rather than the card tokens. The big
+  event map is the one exception: its `modal-box` holds a framed map instead of a `Card`.
 - **The hero map** (`EventMap`) is a Leaflet map of OpenStreetMap tiles, clipped to a wobbly
   frame that its script redraws on resize. Pins come from `/api/map-pins.json`. Its tiles load at
   low priority (via a `createTile` override) so the painted background and photos download first.
+  Clicking a pin opens a Leaflet popup (styled as a small pastel-yellow card) with the event's
+  name and a link to its page. Clicking anywhere else on the map, or its expand button, opens a
+  bigger copy in a modal. The big map is only built on first open, and its pins are in the tab
+  order; the small map's aren't, since the hero would otherwise have dozens of tab stops.
 - **Section ids** match the nav and footer links: `#about`, `#get-involved`, `#showcase`,
   `#past-events`, `#faq`, plus `#map` and `#email` in the hero.
 
@@ -259,6 +263,13 @@ token (`--ease-bounce`) for anything that settles or springs.
 - Every image needs real alt text that describes the photo. `WobblyImage` turns it into an
   `aria-label` on the SVG.
 - Decorative SVGs (arrows, edges, icons) get `aria-hidden="true"`.
+- `<main>` wraps everything above the footer. The hero under the header has `id="content"` and
+  `tabindex="-1"`, where the "Skip to content" link in `Layout` lands.
+- Focus rings are `chocolate-700`. Around anything with a hand-drawn outline, leave an 8px offset
+  so the ring doesn't merge with it. Plain links and buttons get theirs from `global.css`.
+- Links that open a new tab end with `<span class="sr-only"> (opens in a new tab)</span>`.
+- White on `chocolate-300` is only 2.9:1, so `chocolate-300` darkens to `chocolate-500` when the
+  device asks for more contrast (`prefers-contrast: more`).
 - Keep text contrast readable: white on brown, `chocolate-500` or darker on white or the painted
   background. Don't use `chocolate-300` for text on brown or on the background.
 - The painted background is decorative: an empty `alt` and `aria-hidden`.

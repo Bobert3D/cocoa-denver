@@ -26,7 +26,6 @@ import WobblyImage from "../../components/WobblyImage.astro";
 import DrawnArrow from "../../components/DrawnArrow.astro";
 import EventMap from "../../components/EventMap.astro";
 import SignupButton from "../../components/SignupButton.astro";
-import SignupSoonModal from "../../components/SignupSoonModal.astro";
 import { cubic, polyline } from "../../lib/wobble";
 // ▶ TODO (optional): logo.png in this folder is the standard Cocoa logo. Leave it as
 //   it is unless your event has its own version — if it does, overwrite logo.png,
@@ -46,7 +45,7 @@ import venuePhoto from "./venue.jpg";
 import scrapyard from "../../assets/scrapyard.png";
 import daydream from "../../assets/daydream.jpg";
 import campfire from "../../assets/campfire.jpg";
-import haven from "../../assets/haven-denver.jpg";
+import haven from "../../assets/haven.jpg";
 
 // Prerendered: a city page is static, so it's built once instead of on every request.
 export const prerender = true;
@@ -65,9 +64,7 @@ const event = {
   time: "9AM – 5PM",
 
   // The sign-up link is shared across every event page — set once in
-  // src/lib/site.ts (signupUrl), not here. Whether the buttons are live or
-  // greyed out with an "opening soon" popup is the signupsOpen switch in
-  // src/lib/flags.ts.
+  // src/lib/site.ts (signupUrl), not here.
 
   // ▶ TODO: the venue. Leave `mapsUrl` as a Google Maps link so "Get directions" works.
   venue: {
@@ -126,7 +123,7 @@ const event = {
     {
       question: "Can I come if I'm not a teen?",
       answer:
-        "Cocoa is a Hack Club event, and Hack Club is for teens. If you're not a teen, you can still come as a mentor or volunteer! Email us at <a href='mailto:denver@.cocoa.hackclub.com'>denver@.cocoa.hackclub.com</a> to get involved.",
+        "Cocoa is a Hack Club event, and Hack Club is for teens. If you're not a teen, you can still come as a mentor or volunteer! Email us at <a href='mailto:denver@cocoa.hackclub.com'>denver@cocoa.hackclub.com</a> to get involved.",
     },
     {
       question: "Will there be food and drinks?",
@@ -189,9 +186,9 @@ const pastEvents = [
   {
     name: "Haven",
     href: "https://haven.hackclub.com",
-    text: "Our largest game yet! 10k teens, 1 weekend, making games at the same time!",
-    photo: "https://hackclub.enterprise.slack.com/files/U0B6FDY0NDB/F0CHRCRGY0K/img_1084.jpg",
-    alt: "Teens working on a busy table of laptops at a Haven",
+    text: "Global game jam with over 200 cities, with thousands of teens making games!",
+    photo: haven,
+    alt: "A crowded room of teens coding on laptops around tables of snacks and water bottles",
   },
 ];
 
@@ -203,6 +200,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
 
 <Layout title={`Cocoa ${event.city}`} description={`Build your first personal website at Cocoa${event.city}, ${event.date}!`}>
   <SiteBackground>
+    <main>
     {/* ───────────────────────── HERO ───────────────────────── */}
     <div class="mx-auto flex min-h-svh max-w-page flex-col gap-[6vh] px-gutter py-[4vh]">
       <header class="flex flex-col-reverse items-center gap-[3vh] lg:flex-row lg:items-start lg:justify-between">
@@ -227,7 +225,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         </nav>
       </header>
 
-      <main class="flex flex-1 flex-col items-center gap-[6vh] text-center lg:flex-row lg:justify-between lg:text-left">
+      <div id="content" tabindex="-1" class="outline-none flex flex-1 flex-col items-center gap-[6vh] text-center lg:flex-row lg:justify-between lg:text-left">
         <section class="flex flex-col items-center gap-[4vh] lg:items-start">
           <h2 class="max-w-[20ch] font-display text-hero leading-tight text-balance">
             Build your first personal website in {event.city}!
@@ -250,7 +248,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
             <span>{event.city}</span>
           </p>
 
-          <a href="#signup" class="btn btn-primary text-cta font-semibold">Sign up for free!</a>
+          <SignupButton label="Sign up for free!" class="text-cta font-semibold" />
         </section>
 
         <figure id="map" class="relative w-full max-w-md lg:w-[min(calc(27*var(--page-vw)),55vh)] lg:max-w-none lg:shrink-0">
@@ -274,178 +272,6 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
               Pins load from /api/map-pins.json, same as the main site. */}
           <EventMap class="w-full" />
         </figure>
-      </main>
-    </div>
-
-    {/* ───────────────────────── ABOUT ───────────────────────── */}
-    <section id="about" class="@container mx-auto max-w-page px-gutter py-[6vh]">
-      <div class="mx-auto flex max-w-2xl flex-col items-center gap-[6vh] lg:max-w-none lg:flex-row lg:items-center lg:justify-between lg:gap-[4cqw]">
-        <div class="flex w-full flex-col gap-[6vh] lg:w-[54%] lg:gap-[5cqw]">
-          <Card data-reveal>
-            <h2 class="mb-[0.75em] font-display text-card-title leading-tight">What's Cocoa?</h2>
-            <p class="text-card-body leading-snug">
-              Cocoa is a free, beginner-friendly website jam by Hack Club. In one cosy day you'll build
-              and publish your very own personal website — your customisable corner of the internet —
-              with workshops, mentors, snacks and new friends. YAWR!
-            </p>
-          </Card>
-
-          <Card data-reveal>
-            <h2 class="mb-[0.75em] font-display text-card-title leading-tight">Cocoa {event.city}</h2>
-            <p class="text-card-body leading-snug">{event.intro}</p>
-          </Card>
-        </div>
-
-        {/* ▶ TODO: swap for a photo that fits your city. */}
-        <WobblyImage
-          src={venuePhoto}
-          alt="Two teens leaning over a laptop together at a busy table of snacks and drinks, with more people working in the bright room behind them"
-          frameWidth={400}
-          radius={30}
-          strokeWidth={6}
-          seed={720}
-          class="w-full max-w-md lg:w-[39%] lg:max-w-none photo-tilt-right"
-          data-reveal
-        />
-      </div>
-    </section>
-
-    {/* ───────────────────── DETAILS (when & where) ───────────────────── */}
-    <section id="details" class="@container mx-auto max-w-page px-gutter py-[6vh]">
-      <div class="mx-auto grid max-w-2xl grid-cols-1 gap-[4vh] lg:max-w-none lg:w-[88%] lg:grid-cols-3 lg:gap-[3cqw]">
-        <Card class="text-center" data-reveal>
-          <h3 class="mb-[0.5em] font-display text-card-title leading-tight">When</h3>
-          <p class="text-card-body leading-snug">{event.date}</p>
-          <p class="mt-[0.3em] text-card-body leading-snug text-white/85">{event.time}</p>
-        </Card>
-
-        <Card class="text-center" data-reveal>
-          <h3 class="mb-[0.5em] font-display text-card-title leading-tight">Where</h3>
-          <p class="text-card-body leading-snug">{event.venue.name}</p>
-          <p class="mt-[0.3em] text-card-body leading-snug text-white/85">{event.venue.address}</p>
-          <a
-            href={event.venue.mapsUrl}
-            target="_blank"
-            rel="noopener"
-            class="link mt-[0.6em] inline-block font-semibold text-white hover:text-pastel-blue-300"
-          >
-            Get directions →
-          </a>
-        </Card>
-
-        <Card class="flex flex-col items-center justify-center text-center" data-reveal>
-          <h3 class="mb-[0.5em] font-display text-card-title leading-tight">Cost</h3>
-          <p class="text-card-body leading-snug">Free! Food, snacks and good vibes included.</p>
-        </Card>
-      </div>
-    </section>
-
-    {/* ───────────────────────── SCHEDULE ───────────────────────── */}
-    <section id="schedule" class="@container mx-auto max-w-page px-gutter py-[6vh]">
-      <Card class="mx-auto w-full max-w-2xl text-center lg:w-[46%] lg:max-w-none" data-reveal>
-        <h2 class="font-display text-card-heading leading-tight">The plan for the day</h2>
-      </Card>
-
-      {/* Each row is an Outline around a time + activity. */}
-      <ul class="mx-auto mt-[6vh] flex max-w-2xl flex-col gap-[clamp(1rem,2cqw,2rem)] lg:mt-[4cqw] lg:w-[70%] lg:max-w-none">
-        {
-          event.schedule.map(({ time, activity }) => (
-            <li class="relative isolate flex flex-col gap-[0.2em] px-[clamp(1.25rem,2cqw,2.5rem)] py-[clamp(1rem,1.8cqw,2rem)] text-white sm:flex-row sm:items-baseline sm:gap-[1.5em]" data-reveal>
-              <Outline class="[rx:clamp(1rem,1.5cqw,1.75rem)] [stroke-width:clamp(5px,0.4cqw,8px)]" />
-              <span class="shrink-0 font-display text-card-title leading-tight sm:w-[7em]">{time}</span>
-              <span class="text-card-body leading-snug">{activity}</span>
-            </li>
-          ))
-        }
-      </ul>
-      {/* ▶ Note: times above are a suggested shape — edit `schedule` in the config block. */}
-    </section>
-
-    {/* ───────────────────────── PAST EVENTS ─────────────────────────
-        The same three past events as the main Cocoa site, in the same card layout. */}
-    <section id="past-events" class="@container mx-auto max-w-page px-gutter py-[6vh]">
-      <div class="mx-auto flex max-w-2xl items-start justify-end lg:max-w-none">
-        <DrawnArrow
-          lines={eventsArrow}
-          strokeWidth={6}
-          seed={740}
-          width={320}
-          height={190}
-          class="mt-[3cqw] mr-[3cqw] hidden w-[18%] text-chocolate-700 lg:block"
-        />
-
-        <Card class="w-full lg:w-[64%]" data-reveal>
-          <h2 class="font-display text-card-heading leading-snug">
-            Hack Club has helped teens organize hundreds of events globally! Check out some past
-            events! YAWR!
-          </h2>
-        </Card>
-      </div>
-
-      <ul class="mx-auto mt-[6vh] grid max-w-md grid-cols-1 gap-[4vh] md:max-w-none md:grid-cols-3 md:gap-[3.5cqw] lg:mt-[4cqw] lg:w-[88%]">
-        {
-          pastEvents.map(({ name, href, text, photo, alt }, i) => (
-            <li data-reveal>
-              <a
-                href={href}
-                class="block h-full rounded-[clamp(1rem,1.7cqw,2rem)] transition-transform duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.01] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-pastel-blue-500"
-              >
-                <Card class="flex h-full flex-col items-center gap-[0.9em] text-center text-card-body">
-                  <h3 class="font-display text-card-heading leading-tight">{name}</h3>
-                  <WobblyImage
-                    src={photo}
-                    alt={alt}
-                    frameWidth={374}
-                    radius={30}
-                    strokeWidth={6}
-                    seed={745 + i}
-                    class="w-[85%]"
-                  />
-                  <p class="leading-snug">{text}</p>
-                </Card>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    {/* ───────────────────────── FAQ ───────────────────────── */}
-    <section id="faq" class="@container mx-auto max-w-page px-gutter py-[6vh]">
-      <Card class="mx-auto w-full max-w-2xl text-center lg:w-[40%] lg:max-w-none" data-reveal>
-        <h2 class="font-display text-card-heading leading-tight">Questions? YAWR!</h2>
-      </Card>
-
-      {/* Collapse accordion — same pattern as the main site's FAQ. Sharing name="faq"
-          means opening one closes the others. The Outline sits outside the <details>. */}
-      <div class="mx-auto mt-[6vh] flex max-w-2xl flex-col gap-[clamp(1rem,2cqw,2rem)] lg:mt-[5cqw] lg:w-[70%] lg:max-w-none">
-        {
-          event.faqs.map(({ question, answer }) => (
-            <div class="relative isolate text-card-body text-white" data-reveal>
-              <Outline class="[rx:clamp(1rem,1.5cqw,1.75rem)] [stroke-width:clamp(5px,0.4cqw,8px)]" />
-              <details {...({ name: "faq" } as any)} class="group collapse rounded-[clamp(1rem,1.5cqw,1.75rem)]">
-                <summary class="collapse-title flex list-none items-center justify-between gap-[1em] px-[clamp(1rem,1.6cqw,2rem)] py-[clamp(0.75rem,1.5cqw,1.75rem)] leading-snug focus-visible:outline-none [&::-webkit-details-marker]:hidden">
-                  <span class="font-semibold">{question}</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    class="size-[1em] shrink-0 transition-transform duration-300 ease-bounce group-open:rotate-180"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 5H21L12 20Z" />
-                  </svg>
-                </summary>
-                <p
-                  class="collapse-content motion-safe:group-open:animate-answer-in px-[clamp(1rem,1.6cqw,2rem)] pb-[clamp(0.75rem,1.5cqw,1.75rem)] leading-snug [&_a]:link [&_a:hover]:text-pastel-blue-300"
-                  set:html={answer}
-                />
-              </details>
-            </div>
-          ))
-        }
       </div>
     </section>
 
@@ -461,5 +287,8 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
 
   {/* The "signups opening soon" popup the greyed sign-up button opens (renders nothing once sign-ups are open) */}
   <SignupSoonModal />
+    </main>
+  </SiteBackground>
+
   <Footer />
 </Layout>

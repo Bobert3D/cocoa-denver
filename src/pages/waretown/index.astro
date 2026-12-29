@@ -26,13 +26,16 @@ import WobblyImage from "../../components/WobblyImage.astro";
 import DrawnArrow from "../../components/DrawnArrow.astro";
 import EventMap from "../../components/EventMap.astro";
 import SignupButton from "../../components/SignupButton.astro";
-import SignupSoonModal from "../../components/SignupSoonModal.astro";
 import { cubic, polyline } from "../../lib/wobble";
 // ▶ TODO (optional): logo.png in this folder is the standard Cocoa logo. Leave it as
 //   it is unless your event has its own version — if it does, overwrite logo.png,
 //   keeping it in your own folder. A transparent PNG, roughly 3:1, looks best.
 //   If your logo reads differently, update its alt text where it's used below.
 import logo from "./logo.png";
+import pcbway from "./pcbway.png";
+import fantasy from "./fantasy.png";
+import umc from "./umc.png";
+
 
 // ▶ TODO: replace venue.jpg in this folder with a real photo of your venue (or one
 //   from https://photos.hackclub.com). Keep it in your own folder alongside this file
@@ -64,9 +67,7 @@ const event = {
   time: "8:00am – 7:00pm",
 
   // The sign-up link is shared across every event page — set once in
-  // src/lib/site.ts (signupUrl), not here. Whether the buttons are live or
-  // greyed out with an "opening soon" popup is the signupsOpen switch in
-  // src/lib/flags.ts.
+  // src/lib/site.ts (signupUrl), not here.
 
   // ▶ TODO: the venue. Leave `mapsUrl` as a Google Maps link so "Get directions" works.
   venue: {
@@ -82,18 +83,41 @@ const event = {
   // ▶ TODO: your day's schedule. Add or remove rows freely.
   schedule: [
     { time: "8:00 AM", activity: "Doors open, grab a snack and settle in" },
-    { time: "8:30 AM", activity: "Welcome + intro workshop: your first web page" },
+    { time: "8:45 AM", activity: "Welcome + intro workshop: your first web page" },
     { time: "10:00 AM", activity: "Start Building your site! - Brainstorm and meet friends"},
     { time: "12:30 PM", activity: "Lunch (on us!)" },
-    { time: "1:30 PM", activity: "Build time — make it yours, with mentors on hand" },
+    { time: "1:00 PM", activity: "Build time — make it yours, with mentors on hand" },
+    { time: "2:30 PM", activity: "Time for games! (Or keep building if you want)"},
     { time: "4:30 PM", activity: "Show & tell: share what you made" },
     { time: "5:30 PM", activity: "Wrap up, prizes and goodbyes" },
   ],
 
   // ▶ TODO: your organizing team. Replace photos/names/roles. Add as many as you like.
   organizers: [
-    { name: "Paxton",}
-  ],
+    { name: "Krupam", role: "Lead Organizer", website: "https://krupamlab.com" },
+    { name: "Paxton", role: "Organizer", website: "https://pax.9hou.se" },
+    { name: "Blake", role: "Organizer", website: ""},
+    { name: "Ethan", role: "Organizer", website: "https://ethan-sossa.github.io/"},
+    { name: "Hao", role: "Organizer", website: ""},
+    { name: "Niko", role: "Organizer", website: ""},
+    { name: "Jeff", role: "Organizer", website: ""},
+    { name: "Mel", role: "Organizer", website: ""},
+    { name: "Kaylee", role: "Organizer", website: ""},
+    { name: "Lily", role: "Organizer", website: ""}, 
+    ],
+    // ▶ TODO: your sponsors. Put each logo in this folder (a transparent PNG or SVG looks best),
+  //   import it at the top with a "./" path, and add a row here. While this list is empty
+  //   the section shows only the "Wanna sponsor us?" contact.
+
+  sponsors: [
+    { name: "PCBWay", href: "https://pcbway.com", logo: pcbway },
+    { name: "Fantasy Island", href: "https://fantasyislandlbi.com/", logo: fantasy },
+    { name: "Waretown United Methodist Church", href: "https://waretownumc.org/", logo: umc },
+  ] as { name: string; href: string; logo: ImageMetadata }[],
+
+  // Where would-be sponsors get in touch. Shown in the sponsors section.
+sponsorEmail: "manahawkin@cocoa.hackclub.com",
+
   // ▶ TODO (optional): questions specific to YOUR event. General Cocoa questions are
   //   already answered on the main site, which this links to. Answers are trusted HTML,
   //   so you can include <a href="…">links</a>. Remove any you don't need.
@@ -112,6 +136,10 @@ const event = {
       answer: "A laptop, its charger, and yourself. We'll handle the rest.",
     },
     {
+      question: "My parents are worried",
+      answer: `That's totally normal. They can find more info at our <a href="https://docs.google.com/document/d/1aOqfLz1AFf7Pib8E171LtqmwHx1OG6onPWzLZttGVlA/edit?usp=sharing", target="_blank",>Parent Guide</a>.`,
+    },
+    {
       question: "I have another question!",
       answer:
         'Email us at <a href="mailto:manahawkin@cocoa.hackclub.com">manahawkin@cocoa.hackclub.com</a>, or ask in #cocoa on the <a href="https://hackclub.com/slack">Hack Club Slack</a>. More answers are on the <a href="https://cocoa.hackclub.com/#faq">main Cocoa FAQ</a>.',
@@ -119,7 +147,11 @@ const event = {
     {
         question: "We want to sponsor you!",
         answer: `That's awesome! We have our Sponsor Prospectus <a href="/waretown/sponsor" target="_blank">Here</a>. You can also email us at: <a href="mailto:manahawkin@cocoa.hackclub.com" target="_blank">manahawkin@cocoa.hackclub.com</a>`,
-    }
+    },
+    {
+        question: "I just want to donate.",
+        answer: `That's Amazing! You can donate by clicking <a href="/waretown/donate" target="_blank">Here</a>`,
+    },
   ],
 };
 
@@ -168,6 +200,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
 
 <Layout title={`Cocoa ${event.city}`} description={`Build your first personal website at Cocoa ${event.city}, ${event.date}.`}>
   <SiteBackground>
+    <main>
     {/* ───────────────────────── HERO ───────────────────────── */}
     <div class="mx-auto flex min-h-svh max-w-page flex-col gap-[6vh] px-gutter py-[4vh]">
       <header class="flex flex-col-reverse items-center gap-[3vh] lg:flex-row lg:items-start lg:justify-between">
@@ -181,7 +214,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         {/* The links sit centred on the painted cloud: from lg the list is exactly as wide as
             the cloud and ends where it does (hence the negative margin, which cancels the
             page gutter), and it drops to the cloud's middle. See --cloud-* in global.css. */}
-        <nav>
+        <nav aria-label="On this page">
           <ul class="mt-[var(--cloud-nav-offset)] flex flex-wrap justify-center gap-x-[1.25em] gap-y-2 font-display text-nav lg:-mr-[var(--cloud-outset)] lg:w-[var(--cloud-width)]">
             {
               navLinks.map(({ label, href }) => (
@@ -196,7 +229,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         </nav>
       </header>
 
-      <main class="flex flex-1 flex-col items-center gap-[6vh] text-center lg:flex-row lg:justify-between lg:text-left">
+      <div id="content" tabindex="-1" class="outline-none flex flex-1 flex-col items-center gap-[6vh] text-center lg:flex-row lg:justify-between lg:text-left">
         <section class="flex flex-col items-center gap-[4vh] lg:items-start">
           <h2 class="max-w-[20ch] font-display text-hero leading-tight text-balance">
             Build your first personal website in {event.city}!
@@ -219,7 +252,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
             <span>{event.city}</span>
           </p>
 
-          <a href="#signup" class="btn btn-primary text-cta font-semibold">Sign up for free!</a>
+          <SignupButton label="Sign up for free!" class="text-cta font-semibold" />
         </section>
 
         <figure id="map" class="relative w-full max-w-md lg:w-[min(calc(27*var(--page-vw)),55vh)] lg:max-w-none lg:shrink-0">
@@ -243,7 +276,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
               Pins load from /api/map-pins.json, same as the main site. */}
           <EventMap class="w-full" />
         </figure>
-      </main>
+      </div>
     </div>
 
     {/* ───────────────────────── ABOUT ───────────────────────── */}
@@ -268,7 +301,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         {/* ▶ TODO: swap for a photo that fits your city. */}
         <WobblyImage
           src={venuePhoto}
-          alt="Two teens leaning over a laptop together at a busy table of snacks and drinks, with more people working in the bright room behind them"
+          alt="Waretown United Methodist Church, a red brick building with a white porch and steeple, with its sign out front"
           frameWidth={400}
           radius={30}
           strokeWidth={6}
@@ -281,6 +314,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
 
     {/* ───────────────────── DETAILS (when & where) ───────────────────── */}
     <section id="details" class="@container mx-auto max-w-page px-gutter py-[6vh]">
+      <h2 class="sr-only">Details</h2>
       <div class="mx-auto grid max-w-2xl grid-cols-1 gap-[4vh] lg:max-w-none lg:w-[88%] lg:grid-cols-3 lg:gap-[3cqw]">
         <Card class="text-center" data-reveal>
           <h3 class="mb-[0.5em] font-display text-card-title leading-tight">When</h3>
@@ -299,6 +333,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
             class="link mt-[0.6em] inline-block font-semibold text-white hover:text-pastel-blue-300"
           >
             Get directions →
+            <span class="sr-only"> (opens in a new tab)</span>
           </a>
         </Card>
 
@@ -329,6 +364,71 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
       </ul>
       {/* ▶ Note: times above are a suggested shape — edit `schedule` in the config block. */}
     </section>
+    {/* ───────────────────────── ORGANIZERS ─────────────────────────
+        The `organizers` side by side, wrapping when they run out of room. Each name links to
+        that person's own website, with their role under it. */}
+    <section id="organizers" class="@container mx-auto max-w-page px-gutter py-[6vh]">
+      <Card class="mx-auto max-w-2xl text-center lg:w-[70%] lg:max-w-none" data-reveal>
+        <h2 class="mb-[0.6em] font-display text-card-title leading-tight">Meet the organizers</h2>
+        <ul class="flex flex-wrap justify-center gap-x-[2.5em] gap-y-[0.8em] text-card-body leading-snug">
+          {
+            event.organizers.map(({ name, role, website }) => (
+              <li>
+                {website ? (
+                  <a href={website} target="_blank" rel="noopener" class="link font-semibold hover:text-pastel-blue-300 focus-visible:text-pastel-blue-300">
+                    {name}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <span class="font-semibold">{name}</span>
+                )}
+                <span class="block text-white/85">{role}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </Card>
+    </section>
+        {/* ───────────────────────── SPONSORS ─────────────────────────
+        Each sponsor's logo on a white tile (logos are made for light backgrounds), with its
+        name under it, the whole thing linking to the sponsor's site. */}
+    <section id="sponsors" class="@container mx-auto max-w-page px-gutter py-[6vh]">
+      <Card class="mx-auto max-w-2xl text-center lg:w-[70%] lg:max-w-none" data-reveal>
+        {
+          event.sponsors.length > 0 && (
+            <>
+            <h2 class="mb-[0.8em] font-display text-card-title leading-tight">Thanks to our sponsors</h2>
+            <ul class="flex flex-wrap justify-center gap-x-[2em] gap-y-[1.2em] text-card-body leading-snug">
+              {event.sponsors.map(({ name, href, logo: sponsorLogo }) => (
+                <li class="w-[clamp(8rem,14cqw,14rem)]">
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    class="group flex flex-col items-center gap-[0.5em] font-semibold transition-[color,translate,rotate,scale] duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.02] hover:text-pastel-blue-300 focus-visible:text-pastel-blue-300 focus-visible:outline-none"
+                  >
+                    <span class="relative isolate grid aspect-[3/2] w-full place-items-center p-[1em]">
+                      <Outline fill="fill-white" class="[rx:clamp(0.75rem,1.2cqw,1.5rem)] [stroke-width:clamp(4px,0.4cqw,7px)]" />
+                      <Image src={sponsorLogo} alt="" width={400} class="size-full object-contain" />
+                    </span>
+                    <span class="group-hover:underline group-focus-visible:underline">{name}</span>
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            </>
+          )
+        }
+        {/* Always shown, so the section still asks for sponsors before there are any */}
+        <h2 class:list={["font-display text-card-title leading-tight", event.sponsors.length > 0 && "mt-[1.2em]"]}>Wanna sponsor us?</h2>
+        <p class="mt-[0.4em] text-card-body leading-snug">
+          Contact:{" "}
+          <a href={`mailto:${event.sponsorEmail}`} class="link font-semibold hover:text-pastel-blue-300 focus-visible:text-pastel-blue-300">{event.sponsorEmail}</a>
+        </p>
+      </Card>
+    </section>
+
 
     {/* ───────────────────────── PAST EVENTS ─────────────────────────
         The same three past events as the main Cocoa site, in the same card layout. */}
@@ -357,7 +457,7 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
             <li data-reveal>
               <a
                 href={href}
-                class="block h-full rounded-[clamp(1rem,1.7cqw,2rem)] transition-transform duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.01] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-pastel-blue-500"
+                class="block h-full rounded-[clamp(1rem,1.7cqw,2rem)] transition-transform duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.01] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-chocolate-700"
               >
                 <Card class="flex h-full flex-col items-center gap-[0.9em] text-center text-card-body">
                   <h3 class="font-display text-card-heading leading-tight">{name}</h3>
@@ -426,10 +526,9 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
         <SignupButton label={`Sign up for Cocoa ${event.city}!`} class="mt-[0.5em] text-cta font-semibold" />
       </Card>
     </section>
+    </main>
   </SiteBackground>
 
-  {/* The "signups opening soon" popup the greyed sign-up button opens (renders nothing once sign-ups are open) */}
-  <SignupSoonModal />
 
   <Footer />
 </Layout>
