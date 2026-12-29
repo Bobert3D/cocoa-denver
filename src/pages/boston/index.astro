@@ -20,6 +20,8 @@ import EventMap from "../../components/EventMap.astro";
 import SignupButton from "../../components/SignupButton.astro";
 import { cubic, polyline, wobblyLine, wobblyOutline } from "../../lib/wobble";
 import logo from "./logo.png";
+import ssojetLogo from "./ssojet.svg";
+import mailazyLogo from "./mailazy.png";
 import paperLogo from "./paper.svg";
 import pcbwayLogo from "./pcbway.svg";
 import codecraftersLogo from "./codecrafters.svg";
@@ -102,6 +104,8 @@ const event = {
   // and `blurb` is one line of text under it. `logoSize` shrinks a heavy logo that would outweigh
   // the others at full size.
   sponsors: [
+    { name: "SSOJet", href: "https://ssojet.com", logo: ssojetLogo },
+    { name: "Mailazy", href: "https://mailazy.com", logo: mailazyLogo },
     // TODO: all attendees get free Paper Pro access. Say how to redeem it once Paper tells us.
     { name: "Paper", href: "https://paper.design", logo: paperLogo },
     {
