@@ -103,44 +103,50 @@ const event = {
   // A sponsor without a `logo` shows as a gray box with its name. To swap in the real one, put
   // the file in this folder, import it at the top and set `logo`. `href` makes the tile a link,
   // and `blurb` is one line of text under it. `logoSize` shrinks a heavy logo that would outweigh
-  // the others at full size.
-  sponsors: [
-    { name: "SSOJet", href: "https://ssojet.com", logo: ssojetLogo },
-    { name: "Mailazy", href: "https://mailazy.com", logo: mailazyLogo },
-    // TODO: all attendees get free Paper Pro access. Say how to redeem it once Paper tells us.
-    { name: "Paper", href: "https://paper.design", logo: paperLogo },
-    {
-      name: "CodeCrafters",
-      href: "https://codecrafters.io",
-      logo: codecraftersLogo,
-    },
-    {
-      name: "Wix",
-      href: "https://www.wix.com",
-      logo: wixLogo,
-      logoSize: "size-[58%]",
-    },
-    { name: "CleanShot X", href: "https://cleanshot.com", logo: cleanshotLogo },
-    {
-      name: "Let's Roam",
-      href: "https://www.letsroam.com",
-      logo: letsRoamLogo,
-      logoSize: "size-[80%]",
-    },
-    {
-      name: "CraftPix",
-      href: "https://craftpix.net/?utm_source=cocoa.hackclub.com&utm_medium=gamejam&utm_campaign=hackclub",
-      logo: craftpixLogo,
-    },
-    { name: "Master.dev", href: "https://master.dev", logo: masterDevLogo },
-    { name: "PCBWay", href: "https://www.pcbway.com/", logo: pcbwayLogo },
+  // the others at full size. One list per tier, top tier first.
+  sponsorTiers: [
+    [
+      // TODO: all attendees get free Paper Pro access. Say how to redeem it once Paper tells us.
+      { name: "Paper", href: "https://paper.design", logo: paperLogo },
+      { name: "SSOJet", href: "https://ssojet.com", logo: ssojetLogo },
+    ],
+    [
+      { name: "Mailazy", href: "https://mailazy.com", logo: mailazyLogo },
+      {
+        name: "CodeCrafters",
+        href: "https://codecrafters.io",
+        logo: codecraftersLogo,
+      },
+      {
+        name: "Wix",
+        href: "https://www.wix.com",
+        logo: wixLogo,
+        logoSize: "size-[58%]",
+      },
+      {
+        name: "Let's Roam",
+        href: "https://www.letsroam.com",
+        logo: letsRoamLogo,
+        logoSize: "size-[80%]",
+      },
+      { name: "CleanShot X", href: "https://cleanshot.com", logo: cleanshotLogo },
+    ],
+    [
+      {
+        name: "CraftPix",
+        href: "https://craftpix.net/?utm_source=cocoa.hackclub.com&utm_medium=gamejam&utm_campaign=hackclub",
+        logo: craftpixLogo,
+      },
+      { name: "Master.dev", href: "https://master.dev", logo: masterDevLogo },
+      { name: "PCBWay", href: "https://www.pcbway.com/", logo: pcbwayLogo },
+    ],
   ] as {
     name: string;
     href?: string;
     logo?: ImageMetadata;
     logoSize?: string;
     blurb?: string;
-  }[],
+  }[][],
 
   faqs: [
     {
@@ -269,6 +275,13 @@ const roundel = wobblyOutline({
 
 // Seeds for this page's wobbly frames and lines use the 900 block (and 1000s and 2000s for
 // the dashes of the rules above).
+
+// Sponsor tiles shrink with each tier: two, three, then four to a row, less their share of the gaps
+const tileWidths = [
+  "sm:w-[calc((100%-1.2em)/2)]",
+  "sm:w-[calc((100%-2.4em)/3)]",
+  "sm:w-[calc((100%-3.6em)/4)]",
+];
 ---
 
 <Layout
@@ -697,52 +710,58 @@ const roundel = wobblyOutline({
         class="mx-auto max-w-2xl text-center lg:w-[67%] lg:max-w-none"
         data-reveal
       >
-        <h2 class="mb-[0.8em] font-display text-card-heading leading-tight">
-          {event.sponsors.length === 1
-            ? "Thanks to our sponsor!"
-            : "Thanks to our sponsors!"}
+        <h2 class="font-display text-card-heading leading-tight">
+          Thanks to our sponsors!
         </h2>
-        <ul role="list" class="mx-auto flex max-w-xs flex-wrap justify-center gap-[1.2em] sm:max-w-none">
-          {event.sponsors.map(({ name, href, logo: sponsorLogo, logoSize = "size-full", blurb }) => {
-            const Tile = href ? "a" : "div";
-            // One, two or three to a row, less their share of the gaps. A row that isn't full is centred
-            return (
-              <li class="w-full sm:w-[calc((100%-1.2em)/2)] lg:w-[calc((100%-2.4em)/3)]">
-                <Tile
-                  {...(href && { href, target: "_blank", rel: "noopener" })}
-                  class:list={[
-                    "block rounded-[clamp(0.75rem,1.2cqw,1.5rem)]",
-                    href &&
-                      "transition-[rotate,scale] duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.02] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-chocolate-700",
-                  ]}
-                >
-                  <span class="relative isolate grid aspect-[5/2] min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center px-[1.4em] py-[1em]">
-                    <Outline
-                      fill={sponsorLogo ? "fill-white" : "fill-gray-300"}
-                      class="[rx:clamp(0.75rem,1.2cqw,1.5rem)] [stroke-width:clamp(4px,0.4cqw,7px)]"
-                    />
-                    {sponsorLogo ? (
-                      <Image
-                        src={sponsorLogo}
-                        alt={name}
-                        width={480}
-                        class:list={[logoSize, "object-contain"]}
-                      />
-                    ) : (
-                      <span class="text-card-body font-semibold text-chocolate-700">
-                        {name}
+        {event.sponsorTiers.map((sponsors, tier) => (
+          <div class="mt-[1.2em]">
+            <h3 class="mb-[0.6em] font-display text-card-title leading-tight">
+              <span aria-hidden="true">{`<div ${tier + 1}>`}</span>
+              <span class="sr-only">Tier {tier + 1} sponsors</span>
+            </h3>
+            <ul role="list" class="mx-auto flex max-w-xs flex-wrap justify-center gap-[1.2em] sm:max-w-none">
+              {sponsors.map(({ name, href, logo: sponsorLogo, logoSize = "size-full", blurb }) => {
+                const Tile = href ? "a" : "div";
+                // An equal share of the row, less the gaps. A row that isn't full is centred
+                return (
+                  <li class:list={["w-full", tileWidths[tier]]}>
+                    <Tile
+                      {...(href && { href, target: "_blank", rel: "noopener" })}
+                      class:list={[
+                        "block rounded-[clamp(0.75rem,1.2cqw,1.5rem)]",
+                        href &&
+                          "transition-[rotate,scale] duration-300 ease-bounce hover:-rotate-[0.5deg] hover:scale-[1.02] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-chocolate-700",
+                      ]}
+                    >
+                      <span class="relative isolate grid aspect-[5/2] min-h-0 w-full grid-rows-[minmax(0,1fr)] place-items-center px-[1.4em] py-[1em]">
+                        <Outline
+                          fill={sponsorLogo ? "fill-white" : "fill-gray-300"}
+                          class="[rx:clamp(0.75rem,1.2cqw,1.5rem)] [stroke-width:clamp(4px,0.4cqw,7px)]"
+                        />
+                        {sponsorLogo ? (
+                          <Image
+                            src={sponsorLogo}
+                            alt={name}
+                            width={480}
+                            class:list={[logoSize, "object-contain"]}
+                          />
+                        ) : (
+                          <span class="text-card-body font-semibold text-chocolate-700">
+                            {name}
+                          </span>
+                        )}
                       </span>
+                      {href && <span class="sr-only"> (opens in a new tab)</span>}
+                    </Tile>
+                    {blurb && (
+                      <p class="mt-[0.5em] text-card-body leading-snug">{blurb}</p>
                     )}
-                  </span>
-                  {href && <span class="sr-only"> (opens in a new tab)</span>}
-                </Tile>
-                {blurb && (
-                  <p class="mt-[0.5em] text-card-body leading-snug">{blurb}</p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </Card>
     </section>
 
