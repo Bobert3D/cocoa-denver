@@ -692,7 +692,7 @@ const roundel = wobblyOutline({
       class="@container mx-auto max-w-page px-gutter py-[6vh]"
     >
       <Card
-        class="mx-auto max-w-2xl text-center lg:w-[46%] lg:max-w-none"
+        class="mx-auto max-w-2xl text-center lg:w-[67%] lg:max-w-none"
         data-reveal
       >
         <h2 class="mb-[0.8em] font-display text-card-heading leading-tight">
@@ -700,12 +700,12 @@ const roundel = wobblyOutline({
             ? "Thanks to our sponsor!"
             : "Thanks to our sponsors!"}
         </h2>
-        <ul class="mx-auto grid max-w-xs grid-cols-1 gap-[1.2em] sm:max-w-none sm:grid-cols-2">
+        <ul role="list" class="mx-auto flex max-w-xs flex-wrap justify-center gap-[1.2em] sm:max-w-none">
           {event.sponsors.map(({ name, href, logo: sponsorLogo, logoSize = "size-full", blurb }) => {
             const Tile = href ? "a" : "div";
-            // With an odd number of sponsors, the last one is centred on its own row
+            // One, two or three to a row, less their share of the gaps. A row that isn't full is centred
             return (
-              <li class="sm:last:odd:col-span-2 sm:last:odd:w-[calc(50%-0.6em)] sm:last:odd:justify-self-center">
+              <li class="w-full sm:w-[calc((100%-1.2em)/2)] lg:w-[calc((100%-2.4em)/3)]">
                 <Tile
                   {...(href && { href, target: "_blank", rel: "noopener" })}
                   class:list={[
