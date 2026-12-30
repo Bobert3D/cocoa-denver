@@ -202,6 +202,12 @@ const eventsArrow = [cubic([315, 50], [260, -5], [60, -10], [30, 170]), polyline
 // Hand-drawn arrow curving down-right from the "find an event near you" label into the map.
 const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264, 45], [292, 48], [285, 75])];
 
+// Live numbers from HCB (Transparency Mode is on, so no key is needed). Fetched at build time.
+const hcb = await fetch("https://hcb.hackclub.com/api/v3/organizations/cocoa-denver").then((r) => r.json());
+const usd = (cents: number) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+const hcbBalance = usd(hcb.balances.balance_cents);
+const hcbRaised = usd(hcb.balances.total_raised);
+
 // Seeds for this page's wobbly outlines/frames use the 700 block, so they stay unique.
 ---
 
@@ -349,6 +355,25 @@ const mapArrow = [cubic([6, 6], [10, 90], [180, 130], [292, 48]), polyline([264,
           <p class="text-card-body leading-snug">Free! Food, snacks and good vibes included.</p>
         </Card>
       </div>
+    </section>
+
+    {/* ───────────────────────── MONEY ───────────────────────── */}
+    <section id="budget" class="@container mx-auto max-w-page px-gutter py-[6vh]">
+      <Card class="mx-auto w-full max-w-2xl text-center lg:max-w-3xl" data-reveal>
+        <h2 class="mb-[0.5em] font-display text-card-title leading-tight">Where the money goes</h2>
+        <p class="text-card-body leading-snug">
+          Cocoa Denver has raised {hcbRaised} so far, and {hcbBalance} is left to spend on the day.
+        </p>
+        <a
+          href="https://hcb.hackclub.com/cocoa-denver"
+          target="_blank"
+          rel="noopener"
+          class="link mt-[0.6em] inline-block font-semibold text-white hover:text-pastel-blue-300"
+        >
+          See every transaction on HCB →
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </Card>
     </section>
 
     {/* ───────────────────────── SPONSORS ─────────────────────────
