@@ -220,7 +220,15 @@ const hcbRaised = usd(hcb.balances.total_raised);
         <h1 class="w-4/5 max-w-sm lg:mt-[5vh] lg:w-[min(calc(31*var(--page-vw)),63vh)] lg:max-w-none">
           {/* Logo links back to the main Cocoa site */}
           <a href="https://cocoa.hackclub.com">
-            <Image src={logo} alt="Hack Club Cocoa" loading="eager" fetchpriority="high" class="h-auto w-full" />
+            <Image
+              src={logo}
+              alt="Hack Club Cocoa"
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1024px) min(31vw, 63vh, 595px), min(80vw, 384px)"
+              loading="eager"
+              fetchpriority="high"
+              class="h-auto w-full"
+            />
           </a>
         </h1>
 
@@ -486,6 +494,7 @@ const hcbRaised = usd(hcb.balances.total_raised);
                     src={photo}
                     alt={alt}
                     frameWidth={374}
+                    fileWidth={800}
                     radius={30}
                     strokeWidth={6}
                     seed={745 + i}
